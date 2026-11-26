@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import { useStudentAcademy } from '@/lib/studentAcademy'
 import { SidebarShell } from '@/components/shell/SidebarShell'
 import { LearnSidebar } from './LearnSidebar'
+import { StudentAppBanner } from './StudentAppBanner'
 
 /**
  * No headerSlot: the back-office header carries a search box that is
@@ -21,6 +22,7 @@ export function LearnLayout() {
       notificationsHref="/learn/notifications"
     >
       <Outlet />
+      <StudentAppBanner />
     </SidebarShell>
   )
 }
