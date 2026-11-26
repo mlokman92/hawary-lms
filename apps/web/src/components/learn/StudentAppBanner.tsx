@@ -1,39 +1,23 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { useT } from '@/lib/i18n'
 import { storeForDevice } from '@/lib/stores'
 import { Button } from '@/components/ui/button'
 
-const DISMISSED_KEY = 'hawary.student_app_banner_dismissed'
-
-function readDismissed() {
-  try {
-    return localStorage.getItem(DISMISSED_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
 /**
  * The way to the Student app for a student on a phone browser: a bar along the
- * bottom of every /learn page with this phone's store button. Closed once, it
- * stays closed on this device. Off a phone there is no store to send them to,
- * so nothing renders.
+ * bottom of every /learn page with this phone's store button. Closing it hides
+ * it on this page only — it comes back on the next navigation, as the owner
+ * asked. Off a phone there is no store to send them to, so nothing renders.
  */
 export function StudentAppBanner() {
   const { t } = useT()
-  const [dismissed, setDismissed] = useState(readDismissed)
+  const { pathname } = useLocation()
+  // The page it was closed on; any other page shows it again.
+  const [closedOn, setClosedOn] = useState<string | null>(null)
   const [store] = useState(storeForDevice)
-  if (dismissed || !store) return null
-
-  const dismiss = () => {
-    try {
-      localStorage.setItem(DISMISSED_KEY, '1')
-    } catch {
-      // Private mode: it closes for this visit only.
-    }
-    setDismissed(true)
-  }
+  if (!store || closedOn === pathname) return null
 
   return (
     <>
@@ -54,7 +38,7 @@ export function StudentAppBanner() {
           <Button
             size="icon-sm"
             variant="ghost"
-            onClick={dismiss}
+            onClick={() => setClosedOn(pathname)}
             aria-label={t('common.close')}
           >
             <X />
