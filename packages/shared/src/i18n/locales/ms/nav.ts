@@ -41,6 +41,7 @@ export const nav: NavDict = {
   'nav.learn.billing': 'Bil',
   'nav.learn.kwsp': 'Permohonan KWSP',
   'nav.learn.profile': 'Profil saya',
+  'learn.app_banner.title': 'Muat turun aplikasi Hawary Student LMS',
 
   // Carian pengepala
   'nav.search_placeholder': 'Cari pelajar dan pengajar…',

@@ -4,6 +4,10 @@ import type { ReactNode } from 'react'
 export const SUPPORT_WHATSAPP_URL = 'https://wa.me/60127967065'
 export const SUPPORT_PHONE_DISPLAY = '+60 12-796 7065'
 
+/** Hawary Student LMS in the stores — the same links app.hawary.my shows (apps/web/src/lib/stores.ts). */
+export const STUDENT_APP_STORE_URL = 'https://apps.apple.com/my/app/hawary-student-lms/id6820141926'
+export const STUDENT_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=my.hawary.student'
+
 export function SiteHeader() {
   return (
     <header className="border-b">

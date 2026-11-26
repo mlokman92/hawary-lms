@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Button } from '@/components/ui/button'
-import { Page } from '@/components/site'
+import { Page, STUDENT_APP_STORE_URL, STUDENT_PLAY_STORE_URL } from '@/components/site'
 
 export const metadata: Metadata = {
   title: 'The apps — Hawary LMS',
@@ -8,7 +8,17 @@ export const metadata: Metadata = {
     'Hawary Student LMS and Hawary Academy LMS: the phone apps for Hawary Academy’s Diploma Kemahiran Malaysia students, trainers and staff.',
 }
 
-const APPS = [
+type App = {
+  name: string
+  for: string
+  image: string
+  alt: string
+  points: string[]
+  /** Store links. Only an app that is public in the stores has them. */
+  downloads?: { label: string; href: string }[]
+}
+
+const APPS: App[] = [
   {
     name: 'Hawary Student LMS',
     for: 'For students',
@@ -20,6 +30,10 @@ const APPS = [
       'See your invoices and pay online by FPX',
       'Sign your offer letter, upload your IC copy and apply for your KWSP letter',
       'Course notes, announcements and notifications in one place',
+    ],
+    downloads: [
+      { label: 'App Store', href: STUDENT_APP_STORE_URL },
+      { label: 'Google Play', href: STUDENT_PLAY_STORE_URL },
     ],
   },
   {
@@ -66,9 +80,15 @@ export default function AppsPage() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <p className="text-muted-foreground mt-6 text-sm">
-              Search for <strong className="text-foreground">{app.name}</strong> on the App Store.
-            </p>
+            {app.downloads && (
+              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                {app.downloads.map((d) => (
+                  <Button key={d.href} asChild>
+                    <a href={d.href}>{d.label}</a>
+                  </Button>
+                ))}
+              </div>
+            )}
           </section>
         ))}
       </div>

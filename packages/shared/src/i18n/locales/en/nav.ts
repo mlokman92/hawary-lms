@@ -43,6 +43,8 @@ export const nav = {
   'nav.learn.billing': 'Billing',
   'nav.learn.kwsp': 'KWSP application',
   'nav.learn.profile': 'My profile',
+  // Above the learner dashboard: the store buttons of the Student app.
+  'learn.app_banner.title': 'Get the Hawary Student LMS app',
 
   // Header search. It looks across the people records in the active academy —
   // the thing an admin most often arrives wanting to find.

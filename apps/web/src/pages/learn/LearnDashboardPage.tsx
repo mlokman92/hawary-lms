@@ -40,6 +40,7 @@ import {
 import { PageHeader } from '@/components/patterns/PageHeader'
 import { ErrorBlock, LoadingBlock } from '@/components/patterns/QueryState'
 import { NoStudentRecord } from '@/components/learn/NoStudentRecord'
+import { StudentAppBanner } from '@/components/learn/StudentAppBanner'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 
@@ -337,6 +338,7 @@ export function LearnDashboardPage() {
   return (
     <div className="mx-auto w-full max-w-4xl">
       <PageHeader title={t('nav.learn.dashboard')} />
+      <StudentAppBanner />
       {body}
     </div>
   )
