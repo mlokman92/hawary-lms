@@ -23,9 +23,9 @@ import {
 } from './api'
 
 /**
- * Send one part of the LPKC for checking. A part is sent once: there is no
- * next version (`submit_report` refuses one), so this opens only for a part
- * with nothing sent yet.
+ * Send one part of the LPKC for checking. The report and the slides are sent
+ * once; a summary can be sent again (`resendTarget`), and then this opens on
+ * what was sent last and waits for something to change.
  *
  * What it asks for is what the part is made of. The summary IS its
  * introduction, objectives and problem statement — required — and takes no
@@ -59,18 +59,27 @@ export function SubmitReportDialog({
   const [error, setError] = useState<string | null>(null)
 
   const isSummary = target?.stage === 'summary'
-  const titleHint = target?.titleHint ?? ''
+  // What was sent last, when this is the next version of it.
+  const sent = target?.report ?? null
 
-  // Reset per opening; the title starts from the one another part was given.
+  // Reset per opening: from what was sent last, or — for a new part — from the
+  // title another part was given.
   useEffect(() => {
     if (!open) return
-    setTitle(titleHint)
-    setIntroduction('')
-    setObjectives('')
-    setProblem('')
+    setTitle(target?.report?.title ?? target?.titleHint ?? '')
+    setIntroduction(target?.report?.introduction ?? '')
+    setObjectives(target?.report?.objectives ?? '')
+    setProblem(target?.report?.problem_statement ?? '')
     setFiles([])
     setError(null)
-  }, [open, titleHint])
+  }, [open, target])
+
+  const unchanged =
+    !!sent &&
+    title.trim() === sent.title.trim() &&
+    introduction.trim() === (sent.introduction ?? '').trim() &&
+    objectives.trim() === (sent.objectives ?? '').trim() &&
+    problem.trim() === (sent.problem_statement ?? '').trim()
 
   async function save() {
     if (!target) return
@@ -102,7 +111,9 @@ export function SubmitReportDialog({
             {target ? t(LPKC_STAGE_LABEL[target.stage]) : null}
           </DialogTitle>
           <DialogDescription>
-            {t('report.submit.desc', { course: target?.courseTitle ?? '' })}
+            {sent
+              ? t('report.submit.desc_again', { version: sent.version + 1 })
+              : t('report.submit.desc', { course: target?.courseTitle ?? '' })}
           </DialogDescription>
         </DialogHeader>
 
@@ -194,6 +205,7 @@ export function SubmitReportDialog({
             // the report and the slides — a document.
             disabled={
               submit.isPending ||
+              unchanged ||
               title.trim() === '' ||
               (isSummary
                 ? introduction.trim() === '' ||

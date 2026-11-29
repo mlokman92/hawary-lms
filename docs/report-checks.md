@@ -82,6 +82,10 @@ The owner's rules since 11 Nov 2026 (`20261111100000_lpkc_one_send.sql`,
 below wherever those talk about versions, "changes needed", "pending trainer
 approval" or Approve.
 
+- **A summary can be sent again** (29 Nov 2026,
+  `20261129100000_lpkc_summary_versions.sql`) once the student has made their
+  correction — see "A summary has versions" below. The next point is the
+  report and the slides only.
 - **A part is sent once.** `submit_report` refuses a second send on a thread
   that exists ("This part of the LPKC has already been sent"), and a student's
   reply may not carry a document. There is no version 2: every thread is
@@ -111,6 +115,26 @@ approval" or Approve.
   `app.report_files_reset_20261111`, `app.notifications_reset_20261111`, and
   the threads as they were in `app.report_submissions_reset_20261111` (no
   client access); the storage objects were not touched.
+
+### A summary has versions (29 Nov 2026)
+
+"Send a new version" is on a summary's thread, web and Student app, for its
+student. It opens the send form on what was sent last, and Send waits for
+something to change.
+
+- **Not gated on "Correction complete".** When this was built all 149 summaries
+  were `in_review` and none had ever had a visible reply from the academy, so a
+  gate on the status would have opened it for nobody. Students were asking on
+  the thread to change their title instead. Only `approved` refuses.
+- **What a version does:** same thread, same checker, `version + 1`, a
+  `submitted` entry, back to `in_review`, its own "Diterima." and the checker's
+  notice — everything a first send does. Title and the three fields are
+  replaced; the earlier wording is not kept.
+- **Carrying on does not need the course to be taking summaries**, as before.
+- **The server refuses** a send identical to the last (a second tap is not a
+  version), a second report or slides, and a second summary through the two
+  older `submit_report` doors: they do not name the part, so they may not
+  replace one.
 
 ## Tables
 

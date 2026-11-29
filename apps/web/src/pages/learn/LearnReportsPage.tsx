@@ -147,9 +147,9 @@ export function LearnReportsPage() {
                       </Badge>
                     ) : null}
 
-                    {/* The action is on the row that needs it. A part is sent
-                        once, and the slides only after the report, so the
-                        button is there only for a part that can be sent. */}
+                    {/* The action is on the row that needs it: a first send,
+                        and the slides only after the report. A summary is
+                        sent again from its thread. */}
                     {!r && !row.needsReport ? (
                       <Button
                         size="sm"

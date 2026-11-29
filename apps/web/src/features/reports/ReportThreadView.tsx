@@ -4,6 +4,7 @@ import {
   FileText,
   MoreHorizontal,
   Send,
+  Upload,
 } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { useT } from '@/lib/i18n'
@@ -25,14 +26,17 @@ import { ErrorBlock, LoadingBlock } from '@/components/patterns/QueryState'
 import { CpcSheet } from './CpcSheet'
 import { FilePicker } from './FilePicker'
 import { ReportTimeline } from './ReportTimeline'
+import { SubmitReportDialog } from './SubmitReportDialog'
 import {
   LPKC_STAGE_LABEL,
   REPORT_STATUS,
+  resendTarget,
   useCommentOnReport,
   useReassignReport,
   useReport,
   useSetReportBrief,
   type PendingFile,
+  type ReportTarget,
 } from './api'
 
 /**
@@ -44,8 +48,9 @@ import {
  * copied into both is a rule that will drift. A button that fails at the policy
  * is worse than no button.
  *
- * A part of the LPKC is sent once (from the list), so a student here reads and
- * replies in words; staff reply, attach and approve.
+ * The report and the slides are sent once (from the list), so a student here
+ * reads and replies in words; a summary can be sent again from here. Staff reply
+ * and attach.
  */
 export function ReportThreadView({
   academyId,
@@ -71,6 +76,7 @@ export function ReportThreadView({
   })
   const [briefFailure, setBriefFailure] = useState<string | null>(null)
   const [cpcOpen, setCpcOpen] = useState(false)
+  const [resend, setResend] = useState<ReportTarget | null>(null)
 
   if (isLoading) return <LoadingBlock className="mt-6" />
   if (error) return <ErrorBlock error={error} className="mt-6" />
@@ -81,6 +87,7 @@ export function ReportThreadView({
   const isAdmin = report.my_role === 'admin'
   const showCpc = !isStudent
   const canReassign = !isStudent
+  const next = resendTarget(report)
 
   const fields = [
     { key: 'introduction', labelKey: 'report.submit.introduction', text: report.introduction },
@@ -137,7 +144,7 @@ export function ReportThreadView({
     }
   }
 
-  // A part of the LPKC is sent once, so a student's reply is words only.
+  // A student's document comes with the send, so their reply is words only.
   // Staff still attach — the corrected copy arrives here.
   const canAttach = !isStudent
 
@@ -187,6 +194,12 @@ export function ReportThreadView({
         </div>
 
         <div className="flex items-center gap-2">
+          {next && academyId ? (
+            <Button disabled={busy} onClick={() => setResend(next)}>
+              <Upload />
+              {t('report.resubmit')}
+            </Button>
+          ) : null}
           {/* Staff: the occasional actions. Reassigning is rare and
               irreversible-ish, so it belongs behind the menu, not beside the
               reply box. */}
@@ -332,6 +345,15 @@ export function ReportThreadView({
           ) : null}
         </div>
       </Card>
+
+      {academyId ? (
+        <SubmitReportDialog
+          academyId={academyId}
+          target={resend}
+          open={!!resend}
+          onOpenChange={(o) => !o && setResend(null)}
+        />
+      ) : null}
 
       {/* Staff's standing action, pinned so it is there wherever the thread
           is scrolled: the chart every LPKC part is checked against. There is

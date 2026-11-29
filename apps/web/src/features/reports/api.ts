@@ -68,7 +68,8 @@ export const LPKC_FILE_TYPES: Record<
 export type ReportStage = ReportStatus | 'moderating'
 
 /**
- * A part of the LPKC is sent once. The academy's reply (the corrected copy and
+ * The report and the slides are sent once; a summary can be sent again, which
+ * puts it back to `in_review`. The academy's reply (the corrected copy and
  * the trainer's message) makes it `changes_requested`, read as "Correction
  * complete"; a student's reply moves nothing. Nothing is approved any more:
  * `approved` and `submitted` are no longer written and are here for rows and
@@ -264,6 +265,43 @@ export function reportTargets(courses: MyReportRow[]): ReportTarget[] {
       needsReport: s.stage === 'slide' && !hasReport,
     }))
   })
+}
+
+/**
+ * A summary can be sent again once the student has made their correction, at
+ * any status but approved; the report and the slides are sent once
+ * (`app.submit_report_impl`). What the send dialog opens on for that, or null
+ * when this thread takes no more versions.
+ */
+export function resendTarget(r: ReportThread): ReportTarget | null {
+  if (
+    r.my_role !== 'student' ||
+    r.lpkc_stage !== 'summary' ||
+    r.status === 'approved'
+  ) {
+    return null
+  }
+  return {
+    courseId: r.course.id,
+    courseTitle: r.course.title,
+    stage: r.lpkc_stage,
+    report: {
+      id: r.id,
+      lpkc_stage: r.lpkc_stage,
+      title: r.title,
+      introduction: r.introduction,
+      objectives: r.objectives,
+      problem_statement: r.problem_statement,
+      status: r.status,
+      version: r.version,
+      submitted_at: r.submitted_at,
+      reviewed_at: r.reviewed_at,
+      instructor_name: r.instructor?.full_name ?? null,
+      last_at: r.submitted_at,
+    },
+    titleHint: r.title,
+    needsReport: false,
+  }
 }
 
 export type MyReports = { is_open: boolean; courses: MyReportRow[] }
@@ -713,9 +751,9 @@ async function notify(reportId: string, eventId: string | null) {
 }
 
 /**
- * Submit, or submit again. The same RPC either way: a resubmission is not a new
- * thread, it is the next version of one, and the checker who asked for the
- * changes is the person who should see them.
+ * Submit, or submit a summary again. The same RPC either way: a resubmission is
+ * not a new thread, it is the next version of one, and the checker who asked for
+ * the changes is the person who should see them.
  */
 export function useSubmitReport(academyId: string | null) {
   const qc = useQueryClient()

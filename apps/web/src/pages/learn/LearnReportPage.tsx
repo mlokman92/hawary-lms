@@ -8,9 +8,9 @@ import { ReportThreadView } from '@/features/reports/ReportThreadView'
  * The student's side of one thread.
  *
  * Same `ReportThreadView` the back office mounts — it works out from the
- * server's `my_role` that this reader comments rather than decides. A part of
- * the LPKC is sent once, so there is nothing more to send from here: the
- * student reads the corrected copy and may reply in words.
+ * server's `my_role` that this reader comments rather than decides. The
+ * student reads the corrected copy and may reply in words; a summary can be
+ * sent again from here, the report and the slides are sent once.
  */
 export function LearnReportPage() {
   const { id } = useParams<{ id: string }>()
