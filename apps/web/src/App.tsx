@@ -84,6 +84,7 @@ import { OfferLettersPage } from './pages/OfferLettersPage'
 import { IcCopiesPage } from './pages/IcCopiesPage'
 import { EmploymentLettersPage } from './pages/EmploymentLettersPage'
 import { KwspLettersPage } from './pages/KwspLettersPage'
+import { KwspRefundsPage } from './pages/KwspRefundsPage'
 import { StaffNotificationsPage } from './pages/NotificationsPage'
 import { LearnNotificationsPage } from './pages/learn/LearnNotificationsPage'
 
@@ -195,9 +196,10 @@ export default function App() {
                       path="/learn/documents/employment-letter"
                       element={<LearnEmploymentLetterPage />}
                     />
-                    {/* Asking the academy for its letter to KWSP. Not under
-                        Documents: the student applies and reads a status,
-                        and never holds the letter. */}
+                    {/* Asking the academy for its letter to KWSP, and signing
+                        for the refund that follows. Not under Documents: the
+                        student applies and reads a status, and never holds
+                        the letter to KWSP. */}
                     <Route path="/learn/kwsp" element={<LearnKwspPage />} />
                     <Route path="/learn/profile" element={<LearnProfilePage />} />
                     <Route
@@ -335,6 +337,10 @@ export default function App() {
                       <Route
                         path="/documents/kwsp-letters"
                         element={<KwspLettersPage />}
+                      />
+                      <Route
+                        path="/documents/kwsp-refunds"
+                        element={<KwspRefundsPage />}
                       />
                       {/* The roster RPC is admin-only too. No /members/:id: a
                           member's page *is* their instructor or student record,

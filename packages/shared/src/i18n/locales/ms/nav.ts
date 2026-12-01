@@ -28,6 +28,7 @@ export const nav: NavDict = {
   'nav.ic_copy': 'Salinan kad pengenalan',
   'nav.employment_letter': 'Surat Pengesahan Tempoh Bekerja',
   'nav.kwsp_letter': 'Surat KWSP',
+  'nav.kwsp_refund': 'Pemulangan KWSP',
   'nav.members': 'Ahli',
   'nav.settings': 'Tetapan',
   'nav.analytics': 'Analitik',

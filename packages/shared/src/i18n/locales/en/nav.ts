@@ -30,6 +30,7 @@ export const nav = {
   'nav.ic_copy': 'IC copy',
   'nav.employment_letter': 'Employment duration letter',
   'nav.kwsp_letter': 'KWSP letter',
+  'nav.kwsp_refund': 'KWSP refund',
   'nav.members': 'Members',
   'nav.settings': 'Settings',
   'nav.analytics': 'Analytics',

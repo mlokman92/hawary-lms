@@ -88,4 +88,25 @@ export const studentDocs: StudentDocsDict = {
   'sdoc.kwsp_app.not_applied': 'Belum memohon',
   'sdoc.kwsp_app.in_review': 'Dalam semakan',
   'sdoc.kwsp_app.approved': 'Diluluskan',
+
+  // Surat pemulangan KWSP (Surat Pemulangan Bayaran Yuran Pengajian)
+  'sdoc.refund.title': 'Surat pemulangan KWSP',
+  'sdoc.refund.empty': 'Belum ada pelajar yang memohon KWSP.',
+  'sdoc.refund.awaiting_transfer': 'Menunggu pemulangan',
+  'sdoc.refund.awaiting_signature': 'Menunggu tandatangan',
+  'sdoc.refund.signed': 'Ditandatangani',
+  'sdoc.refund.reference': 'No. rujukan KWSP',
+  'sdoc.refund.date': 'Tarikh pemulangan',
+  'sdoc.refund.bank': 'Bank',
+  'sdoc.refund.account': 'No. akaun',
+  'sdoc.refund.from_kwsp': 'Diterima daripada KWSP (RM)',
+  'sdoc.refund.transaction': 'No. rujukan transaksi',
+  'sdoc.refund.fee': 'Yuran kursus',
+  'sdoc.refund.paid': 'Dibayar oleh pelajar',
+  'sdoc.refund.unreceipted': 'Pindahan bank tanpa resit, tidak dikira',
+  'sdoc.refund.amount': 'Pemulangan',
+  'sdoc.refund.sign': 'Tandatangan dan sahkan penerimaan',
+  'sdoc.refund.remove_title': 'Buang surat pemulangan ini?',
+  'sdoc.refund.remove_body':
+    'Surat pemulangan {name} dan tandatangan padanya akan dibuang. Tindakan ini tidak boleh dibatalkan.',
 }

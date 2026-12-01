@@ -87,6 +87,27 @@ export const studentDocs = {
   'sdoc.kwsp_app.not_applied': 'Not applied',
   'sdoc.kwsp_app.in_review': 'Under review',
   'sdoc.kwsp_app.approved': 'Approved',
+
+  // KWSP refund letter (Surat Pemulangan Bayaran Yuran Pengajian)
+  'sdoc.refund.title': 'KWSP refund letter',
+  'sdoc.refund.empty': 'No student has applied to KWSP yet.',
+  'sdoc.refund.awaiting_transfer': 'Awaiting transfer',
+  'sdoc.refund.awaiting_signature': 'Awaiting signature',
+  'sdoc.refund.signed': 'Signed',
+  'sdoc.refund.reference': 'KWSP reference no.',
+  'sdoc.refund.date': 'Refund date',
+  'sdoc.refund.bank': 'Bank',
+  'sdoc.refund.account': 'Account no.',
+  'sdoc.refund.from_kwsp': 'Received from KWSP (RM)',
+  'sdoc.refund.transaction': 'Transaction reference no.',
+  'sdoc.refund.fee': 'Course fee',
+  'sdoc.refund.paid': 'Paid by the student',
+  'sdoc.refund.unreceipted': 'Bank transfers without a receipt, not counted',
+  'sdoc.refund.amount': 'Refund',
+  'sdoc.refund.sign': 'Sign and confirm receipt',
+  'sdoc.refund.remove_title': 'Remove this refund letter?',
+  'sdoc.refund.remove_body':
+    '{name}’s refund letter and any signature on it will be removed. This cannot be undone.',
 } as const
 
 export type StudentDocsDict = Record<keyof typeof studentDocs, string>

@@ -116,7 +116,7 @@ export function AssessmentEditorPage() {
       patch: {
         title: title.trim() || t('assess.title_placeholder'),
         is_published: published,
-        instructions: blocks as unknown as Json,
+        instructions: blocks as unknown as NonNullable<Json>,
       },
       questions,
       deletedIds,

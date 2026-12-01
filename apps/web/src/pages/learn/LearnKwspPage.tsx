@@ -26,6 +26,8 @@ import {
   useWithdrawKwspApplication,
   type DocumentStudent,
 } from '@/features/documents/api'
+import { useKwspRefund } from '@/features/kwsp-refund/api'
+import { MyKwspRefundCard } from '@/features/kwsp-refund/MyKwspRefundCard'
 
 /**
  * The student's KWSP application: asking the academy for its letter to KWSP
@@ -38,15 +40,20 @@ import {
  * What comes back is a status, not a file: an admin answers by creating the
  * letter, and the academy prints, signs and hands it over. Until then the
  * student may withdraw it, and apply again later.
+ *
+ * The refund letter that follows a KWSP payment is here too, once there is one.
  */
 export function LearnKwspPage() {
   const { t } = useT()
   const { academyId } = useStudentAcademy()
   const student = useMyStudent(academyId)
   const docs = useStudentDocuments(student.data?.id)
+  const refund = useKwspRefund(student.data?.id)
 
-  const error = student.error ?? docs.error
-  const loading = student.isLoading || (!!student.data && docs.isLoading)
+  const error = student.error ?? docs.error ?? refund.error
+  const loading =
+    student.isLoading ||
+    (!!student.data && (docs.isLoading || refund.isLoading))
 
   let body
   if (loading) body = <LoadingBlock />
@@ -54,12 +61,17 @@ export function LearnKwspPage() {
   else if (!student.data || !docs.data) body = <NoStudentRecord />
   else
     body = (
-      <ApplicationCard
-        key={student.data.id}
-        academyId={academyId}
-        student={student.data}
-        application={docs.data}
-      />
+      <div className="grid gap-4">
+        <ApplicationCard
+          key={student.data.id}
+          academyId={academyId}
+          student={student.data}
+          application={docs.data}
+        />
+        {refund.data ? (
+          <MyKwspRefundCard student={docs.data} refund={refund.data} />
+        ) : null}
+      </div>
     )
 
   return (

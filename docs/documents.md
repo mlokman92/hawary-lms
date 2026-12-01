@@ -520,6 +520,50 @@ above the line and a stamp below it, clear of the footer, so the paragraph gaps
 are tight and the line has a floor (`SIGN_FLOOR`). A name of three lines — over
 a hundred characters — is the one case where the two touch.
 
+## The KWSP refund letter
+
+Surat Pemulangan Bayaran Yuran Pengajian. KWSP pays the academy a student's
+**whole fee** by cheque (RM2,500, confirmed by the academy 2026-12-01), so the
+academy returns what the student had paid themselves, and the student signs for
+it. Asked for by the academy on WhatsApp, 2026-12-01. Migrations
+`20261201100000_student_kwsp_refunds.sql` and
+`20261201100100_remove_kwsp_refund.sql`; web code in `features/kwsp-refund`.
+
+- **One row per student**, `student_kwsp_refunds`. Unlike the other letters its
+  sums are **stored**: the student signs for a figure, so the figure cannot be
+  read again from a ledger that moved. The letter itself is still drawn on
+  every download.
+- **The sums are the database's.** `app.kwsp_refund_basis` reads the fee and
+  `collected_sen` of the student's course invoice, so a bank transfer with no
+  receipt is not refunded until its receipt is in. An admin types only what
+  KWSP paid (it opens on the fee): `refund = from KWSP + paid by student − fee`.
+- **Ledger untouched.** The KWSP *payment* on an invoice stays the balance it
+  was recorded as (RM500 for a student who paid RM2,000), and no refund is
+  recorded against a payment. The letter does not read `kwsp_paid_sen`. Those
+  payments were entered weeks before any cheque arrived, so one is no evidence
+  of a cheque; the **KWSP reference** is, which is why nothing is created in
+  bulk and why it is required and unique in the academy.
+- **Four states, none stored** (`kwspRefundState`): not created → *awaiting
+  transfer* → *awaiting signature* (has a transaction number) → *signed*. With
+  a transaction number the three sums are fixed; with a signature nothing can
+  be edited, and the way back is *Remove*, which takes the signature with it
+  and asks first.
+- **The student signs only after the transfer**, because what they sign says
+  they have received it. `sign_kwsp_refund` refuses before, refuses twice, and
+  refuses a sum that is not the one on the row.
+- **Where.** Staff: `/documents/kwsp-refunds`, the roster of students who have
+  applied, have a KWSP letter, or have KWSP money on an invoice. Student: a
+  card on `/learn/kwsp` — download from the start, sign once transferred.
+- **Bank** opens on `student_bank_accounts` and can be typed over for a student
+  who has given none; what is typed stays on the letter.
+- **Read** by `app.is_admin OR app.owns_student`; clients have no DML.
+- **Printed as** `HA/KEW/<letter's year>/<KWSP reference>`; the course title's
+  *Siri n* becomes *Diploma Kemahiran Malaysia Siri n*; the academy's signature
+  is the offer letter's. Dropped from the sample: the stray `**` round the sum.
+  The name is upper-cased, as on the other letters.
+- **Not done**: web only — the Student app has no refund card; nobody is
+  notified when a letter is ready to sign.
+
 ## Not done
 
 - The student cannot download the KWSP letter, on purpose, and the KWSP

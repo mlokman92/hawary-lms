@@ -72,7 +72,7 @@ export function AssignmentEditorPage() {
       patch: {
         title: title.trim() || t('assign.untitled'),
         is_published: published,
-        instructions: blocks as unknown as Json,
+        instructions: blocks as unknown as NonNullable<Json>,
         due_at: dueDate ? new Date(`${dueDate}T23:59:59`).toISOString() : null,
         total_points: points,
         allow_late: allowLate,

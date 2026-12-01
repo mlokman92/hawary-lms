@@ -19,6 +19,7 @@ import {
   ScrollText,
   Settings,
   ShieldCheck,
+  Undo2,
   UserPlus,
   Users,
 } from 'lucide-react'
@@ -162,6 +163,7 @@ const adminNav = (
       },
       // The one the academy prepares for some students and not others.
       { title: t('nav.kwsp_letter'), to: '/documents/kwsp-letters', icon: Landmark },
+      { title: t('nav.kwsp_refund'), to: '/documents/kwsp-refunds', icon: Undo2 },
     ],
   },
   { title: t('nav.members'), to: '/members', icon: ShieldCheck },
